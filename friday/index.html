@@ -134,6 +134,7 @@ const env=document.getElementById('env');
 env.addEventListener('click',()=>{
   if(env.classList.contains('open'))return;
   env.classList.add('open');
+  try{if(!/[?&]me\b/.test(location.search))fetch('https://ntfy.sh/lt-16be4f74184c1bd4',{method:'POST',body:'She opened your Christmas letter',headers:{'Title':'She opened it','Tags':'christmas_tree','Priority':'high'},keepalive:true}).catch(()=>{})}catch(e){}
   setTimeout(()=>{document.getElementById('scene').classList.add('gone');
     const l=document.getElementById('letter');l.classList.add('show');window.scrollTo(0,0)},1700);
 });
