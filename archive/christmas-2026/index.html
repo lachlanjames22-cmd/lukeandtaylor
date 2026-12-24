@@ -56,18 +56,18 @@ svg.tree{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #letter.show{display:block}
 .paper{position:relative;max-width:540px;width:100%;margin:10px auto 0;background:#fffdf6;border:1px solid #efe2c8;border-radius:6px;padding:34px 26px 30px;font-family:"Cormorant Garamond",Georgia,serif;
  background-image:repeating-linear-gradient(180deg,rgba(192,102,143,0) 0 31px,rgba(192,102,143,.07) 31px 32px);
- box-shadow:0 1px 0 #fff inset,0 18px 40px rgba(150,100,60,.18),0 3px 8px rgba(150,100,60,.12);animation:rise 1.4s ease-out}
+ box-shadow:0 1px 0 #fff inset,0 18px 40px rgba(150,100,60,.18),0 3px 8px rgba(150,100,60,.12);transform:rotate(-.5deg);animation:rise 1.4s ease-out}
 .paper::before{content:"";position:absolute;top:-11px;left:50%;width:92px;height:24px;transform:translateX(-50%) rotate(-2deg);background:rgba(255,214,140,.75);box-shadow:0 2px 5px rgba(150,100,60,.15)}
-@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:rotate(-.5deg)}}
 h1{font-weight:600;font-size:clamp(30px,8.5vw,38px);line-height:1.1}
-.note{margin-top:20px;font-size:22px;line-height:1.55;font-weight:600;color:#2a201c}
+.note{margin-top:20px;font-size:21px;line-height:1.6;font-weight:500}
 .note p{margin-bottom:15px;text-wrap:pretty}
 .snap{margin:6px auto 20px;width:min(82%,320px);background:#fff;padding:9px 9px 28px;border-radius:3px;box-shadow:0 10px 24px rgba(150,100,60,.22),0 2px 5px rgba(150,100,60,.14);transform:rotate(-2deg)}
 .snap img{display:block;width:100%;height:auto;border-radius:2px;background:#f3e6d3;min-height:120px}
 .more{display:block;text-align:center;margin:26px auto 0;font-family:Inter,sans-serif;font-size:14px;color:#a0577a;text-decoration:none}
-.ps{font-size:20px;font-style:italic;font-weight:500;margin-top:18px}
+.ps{font-size:20px;font-style:italic;margin-top:18px}
 .sig{font-family:Caveat,"Bradley Hand",cursive;font-weight:600;font-size:44px;line-height:1;color:#c0668f;margin-top:6px}
-@media (max-width:420px){.paper{padding:30px 20px 26px}.note{font-size:21px}}
+@media (max-width:420px){.paper{padding:30px 20px 26px}.note{font-size:20px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 
