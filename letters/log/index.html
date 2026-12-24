@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Letter log</title>
+<link rel="icon" href="/img/icon-180.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.5 Inter,system-ui,sans-serif;background:#140b10;color:#f6e9df;padding:40px 18px;min-height:100vh}
+.wrap{max-width:480px;margin:0 auto}
+h1{font-size:28px;margin-bottom:4px}
+.sub{color:#c99a85;font-size:14px;margin-bottom:22px}
+form{display:grid;gap:10px}
+input,button{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid #4a2c33;background:#24141a;color:#fff}
+button{background:#c0466f;border:0;font-weight:600}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #2e1b22}
+.row b{font-weight:600}.row span{color:#c99a85;font-size:14px;text-align:right}
+.err{color:#ff9aa8;font-size:14px}
+a{color:#ff9fb8}
+</style></head><body>
+<div class="wrap">
+  <h1>Letter log</h1>
+  <div class="sub">When the cards get scanned and the envelope gets opened. Only you can see this.</div>
+  <form id="login" hidden>
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+    <button type="submit">Show log</button>
+    <div class="err" id="err"></div>
+  </form>
+  <div id="list"></div>
+  <p style="margin-top:24px"><a href="/letters/">&larr; Our letters</a></p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const sb=supabase.createClient("https://zxavbwndjkbkdsldmqch.supabase.co","sb_publishable_Igx-UzcIAkOLB0ccqHZldg_bq_8b51v",{auth:{persistSession:true,autoRefreshToken:true}});
+const list=document.getElementById('list'),form=document.getElementById('login');
+const fmt=t=>new Date(t).toLocaleString('en-AU',{timeZone:'Australia/Perth',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+async function show(){
+  const {data,error}=await sb.from('letter_opens').select('*').order('at',{ascending:false}).limit(100);
+  list.innerHTML='';
+  if(error){list.textContent='Could not load the log: '+error.message;return}
+  if(!data.length){list.textContent='Nothing yet.';return}
+  data.forEach(r=>{const d=document.createElement('div');d.className='row';
+    const l=document.createElement('b');l.textContent=(r.event==='opened envelope'?'💌 Opened the envelope':'📱 Scanned the card')+' ('+r.page+')';
+    const t=document.createElement('span');t.textContent=fmt(r.at)+' · '+(r.device||'');
+    d.append(l,t);list.appendChild(d)});
+}
+(async()=>{
+  const {data:{session}}=await sb.auth.getSession();
+  const me=session?.user?.email;
+  if(me==='luke@lukeandtaylor.net'){show();return}
+  form.hidden=false;
+})();
+form.addEventListener('submit',async e=>{e.preventDefault();
+  const {error}=await sb.auth.signInWithPassword({email:'luke@lukeandtaylor.net',password:document.getElementById('pw').value});
+  if(error){document.getElementById('err').textContent='Wrong password.';return}
+  form.hidden=true;show();
+});
+}
+</script>
+</body></html>

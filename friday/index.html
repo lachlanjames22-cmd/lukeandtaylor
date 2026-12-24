@@ -129,11 +129,19 @@ const g=document.getElementById('bulbs'),cols=['#ffd36e','#ff7a8a','#9fd6ff','#f
 for(let i=0;i<22;i++){const s=document.createElement('div');s.className='sparkle';
  s.style.left=Math.random()*100+'vw';s.style.animationDuration=(7+Math.random()*7)+'s';s.style.animationDelay=(-Math.random()*12)+'s';
  const k=1+Math.random()*2;s.style.width=s.style.height=k+'px';document.getElementById('scene').appendChild(s)}
+
+// private open log (skipped with ?me)
+function logOpen(ev){try{if(/[?&]me\b/.test(location.search))return;
+ const d=/iPhone|iPad/.test(navigator.userAgent)?'iPhone':/Android/.test(navigator.userAgent)?'Android':'Computer';
+ fetch('https://zxavbwndjkbkdsldmqch.supabase.co/rest/v1/letter_opens',{method:'POST',
+  headers:{'apikey':'sb_publishable_Igx-UzcIAkOLB0ccqHZldg_bq_8b51v','Content-Type':'application/json','Prefer':'return=minimal'},
+  body:JSON.stringify({page:'friday',event:ev,device:d})}).catch(()=>{})}catch(e){}}
+logOpen('scanned');
 // open
 const env=document.getElementById('env');
 env.addEventListener('click',()=>{
   if(env.classList.contains('open'))return;
-  env.classList.add('open');
+  env.classList.add('open');logOpen('opened envelope');
   try{if(!/[?&]me\b/.test(location.search)){const u='https://ntfy.sh/lt-16be4f74184c1bd4?title=She%20opened%20it&tags=christmas_tree&priority=high',m='She opened your Christmas letter';let ok=false;try{ok=navigator.sendBeacon&&navigator.sendBeacon(u,m)}catch(e){}if(!ok)fetch(u,{method:'POST',body:m,mode:'no-cors'}).catch(()=>{})}}catch(e){}
   setTimeout(()=>{document.getElementById('scene').classList.add('gone');
     const l=document.getElementById('letter');l.classList.add('show');window.scrollTo(0,0)},1700);
