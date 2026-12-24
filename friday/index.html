@@ -134,7 +134,7 @@ const env=document.getElementById('env');
 env.addEventListener('click',()=>{
   if(env.classList.contains('open'))return;
   env.classList.add('open');
-  try{if(!/[?&]me\b/.test(location.search))fetch('https://ntfy.sh/lt-16be4f74184c1bd4?title=She%20opened%20it&tags=christmas_tree&priority=high',{method:'POST',body:'She opened your Christmas letter'}).catch(()=>{})}catch(e){}
+  try{if(!/[?&]me\b/.test(location.search)){const u='https://ntfy.sh/lt-16be4f74184c1bd4?title=She%20opened%20it&tags=christmas_tree&priority=high',m='She opened your Christmas letter';let ok=false;try{ok=navigator.sendBeacon&&navigator.sendBeacon(u,m)}catch(e){}if(!ok)fetch(u,{method:'POST',body:m,mode:'no-cors'}).catch(()=>{})}}catch(e){}
   setTimeout(()=>{document.getElementById('scene').classList.add('gone');
     const l=document.getElementById('letter');l.classList.add('show');window.scrollTo(0,0)},1700);
 });
